@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <title>Battle Royale Sandbox — AI Cheats Demo</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game"></canvas>
+
+    <!-- Heads up display -->
+    <div id="hud">
+      <div class="hud-row">
+        <div class="stat">
+          <span class="label">HP</span>
+          <div class="bar"><div id="hp-fill" class="bar-fill hp"></div></div>
+          <span id="hp-text" class="num">100</span>
+        </div>
+        <div class="stat">
+          <span class="label">AMMO</span>
+          <span id="ammo-text" class="num">30 / 30</span>
+        </div>
+      </div>
+      <div class="hud-row secondary">
+        <span class="chip">Kills <b id="kills">0</b></span>
+        <span class="chip">Alive <b id="alive">0</b></span>
+        <span class="chip">Storm <b id="storm-time">--</b></span>
+        <span class="chip cheat-count">Cheats <b id="cheat-count">0</b></span>
+      </div>
+    </div>
+
+    <!-- Minimap / radar (populated by cheats when radar is on) -->
+    <canvas id="radar" width="180" height="180"></canvas>
+
+    <!-- Center message (start / respawn / victory) -->
+    <div id="center-msg" class="visible">
+      <h1>BATTLE ROYALE <span>SANDBOX</span></h1>
+      <p class="sub">A self-contained Fortnite-style arena. Every opponent is a local AI bot.</p>
+      <div class="controls-grid">
+        <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</div>
+        <div><kbd>Mouse</kbd> Aim</div>
+        <div><kbd>Click</kbd> Shoot</div>
+        <div><kbd>R</kbd> Reload</div>
+        <div><kbd>Shift</kbd> Sprint</div>
+        <div><kbd>Space</kbd> Dash</div>
+        <div><kbd>Insert</kbd> / <kbd>C</kbd> Cheat menu</div>
+        <div><kbd>Esc</kbd> Pause</div>
+      </div>
+      <button id="start-btn">DROP IN</button>
+      <p class="disclaimer">Educational sandbox. The "cheats" only ever act on these local AI bots — nothing here touches a real game or real players.</p>
+    </div>
+
+    <!-- Cheat menu -->
+    <div id="cheat-menu" class="hidden">
+      <div class="cheat-header">
+        <span class="glyph">◈</span>
+        <div>
+          <h2>AI CHEAT SUITE</h2>
+          <p>Sandbox aim/vision assists — toggle & tune</p>
+        </div>
+        <button id="cheat-close" title="Close (Insert)">✕</button>
+      </div>
+      <div id="cheat-body" class="cheat-body"><!-- built by cheats.js --></div>
+      <div class="cheat-footer">
+        <span>Press <kbd>Insert</kbd> or <kbd>C</kbd> to toggle this menu</span>
+      </div>
+    </div>
+
+    <!-- Pause overlay -->
+    <div id="pause-msg" class="hidden">
+      <h1>PAUSED</h1>
+      <button id="resume-btn">RESUME</button>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+  <script src="js/cheats.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
